@@ -1,5 +1,7 @@
 # Decky FrameGen Hub
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
+
 *Formerly **Decky ANR**.* Per-game upscaling and frame generation hub for SteamOS / Linux handhelds:
 **Ryzen AI NPU-SR + NPU-FlowNet v2**, **Lossless Scaling (`lsfg-vk`)**, **ANR FG** (Apex Neural Rendering),
 **XeFG** (Intel XeSS XMX port), and **OptiScaler / FSR 4 Lite** — with autonomous first-run setup and offline bundle restore.
@@ -291,3 +293,13 @@ Diablo IV: the November 15 Nightly is unsigned. A locally signed v10 reached gam
 A verified official signed 0.9.5-pre5 artifact can be installed in the runtime cache (GitHub Actions run 43116305456, artifact 13898752558). The plugin then offers it as a separate test core. Its driver Lite model uses Fsr4ForceEnableInt8=3, not v10's model keys. The artifact is not bundled in public plugin ZIPs. This stable-branch core lacks the custom ANR/XeFG provider interface; those combinations remain blocked.
 
 Verified November 16, 2026 in Diablo IV on Radeon 890M: signed 0.9.5 with an explicit OptiDllPath loads imported driver library 2.4.0.4370 and lists FSR 4.1.2. The user confirmed the FSR4L-i8 watermark and no startup error dialog. Lossless Scaling was preserved. Without the explicit path, 0.9.5 loaded an older system32 library and standard FSR 4.
+
+## Поддержать проект
+
+Проект делается один, в свободное время и бесплатно. Если он сэкономил вам время —
+можно отблагодарить:
+
+- **GitHub Sponsors**: https://github.com/sponsors/davnozdu — разово или ежемесячно
+- **PayPal**: https://paypal.me/davnozdu
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
