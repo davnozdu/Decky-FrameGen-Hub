@@ -26,6 +26,8 @@ import {
   getAnrInfo,
   getAutoUpdateAnr,
   setAutoUpdateAnr,
+  getAutoUpdatePlugin,
+  setAutoUpdatePlugin,
   getUiLanguage,
   getGameStatus,
   getPerformance,
@@ -116,6 +118,18 @@ function PackageSection({ info, reload }: { info: AnrInfo | null; reload: () => 
   const [updates, setUpdates] = useState<UpdateInfo | null>(null);
   const [autoAnr, setAutoAnr] = useState(true);
   useEffect(() => { void getAutoUpdateAnr().then((r) => setAutoAnr(r.enabled)).catch(() => {}); }, []);
+  const [autoPlugin, setAutoPlugin] = useState(false);
+  useEffect(() => { void getAutoUpdatePlugin().then((r) => setAutoPlugin(r.enabled)).catch(() => {}); }, []);
+  // The plugin cannot replace itself from Python: Decky's install_plugin lives on the frontend side, so a
+  // newer plugin release is installed from here, once per detected version.
+  const autoPluginTried = useRef<string | null>(null);
+  useEffect(() => {
+    if (!autoPlugin || !updates?.plugin_update || !updates.plugin_url) return;
+    const version = updates.plugin_latest || "";
+    if (!version || autoPluginTried.current === version) return;
+    autoPluginTried.current = version;
+    void updatePlugin();
+  }, [autoPlugin, updates?.plugin_update, updates?.plugin_latest, updates?.plugin_url]);
   const [outdated, setOutdated] = useState<{ appid: string; name: string; version: string }[]>([]);
 
   const loadUpdates = useCallback(async (force: boolean) => {
@@ -181,6 +195,30 @@ function PackageSection({ info, reload }: { info: AnrInfo | null; reload: () => 
             await run("auto-anr", () => setAutoUpdateAnr(enabled));
             setAutoAnr((await getAutoUpdateAnr()).enabled);
           }} />
+      </PanelSectionRow>
+      <PanelSectionRow>
+        <ToggleField label={t("Update the plugin automatically")}
+          description={t("When a newer release of this plugin appears, install it from the panel on open (Decky reloads the plugin afterwards).")}
+          checked={autoPlugin} disabled={busy !== null}
+          onChange={async (enabled: boolean) => {
+            await run("auto-plugin", () => setAutoUpdatePlugin(enabled));
+            setAutoPlugin((await getAutoUpdatePlugin()).enabled);
+          }} />
+      </PanelSectionRow>
+      <PanelSectionRow>
+        <ButtonItem layout="below" disabled={busy !== null} onClick={() => run("check-plugin", async () => {
+          const r = await checkUpdates(true);
+          setUpdates(r);
+          if (r.status !== "success") return r;
+          return {
+            status: "success",
+            message: r.plugin_update
+              ? t("Plugin {0} is out (you have {1}).", r.plugin_latest, r.plugin_current ?? "?")
+              : t("Plugin is up to date ({0}).", r.plugin_current ?? "?"),
+          };
+        })}>
+          {busy === "check-plugin" ? t("Checking…") : t("Check plugin release")}
+        </ButtonItem>
       </PanelSectionRow>
       {updates?.plugin_update && (
         <>

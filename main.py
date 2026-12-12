@@ -285,6 +285,16 @@ class Plugin(GeneratorMixin, LsfgMixin, Fsr4Mixin, SignedOptiMixin, NpuSrMixin):
         return {"status": "success", "enabled": bool(enabled),
                 "message": "Automatic ANR FG updates enabled." if enabled else "Automatic ANR FG updates disabled."}
 
+    async def get_auto_update_plugin(self) -> dict:
+        return {"enabled": bool(self._load_state().get("auto_update_plugin", False))}
+
+    async def set_auto_update_plugin(self, enabled: bool) -> dict:
+        state = self._load_state()
+        state["auto_update_plugin"] = bool(enabled)
+        self._save_state(state)
+        return {"status": "success", "enabled": bool(enabled),
+                "message": "Automatic plugin updates enabled." if enabled else "Automatic plugin updates disabled."}
+
     async def _update_loop(self):
         await asyncio.sleep(UPDATE_CHECK_FIRST_DELAY)
         while True:

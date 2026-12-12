@@ -240,3 +240,5 @@ export const getUiLanguage = callable<[], { language?: string }>("get_ui_languag
 
 export const getAutoUpdateAnr = callable<[], { enabled: boolean }>("get_auto_update_anr");
 export const setAutoUpdateAnr = callable<[enabled: boolean], Result>("set_auto_update_anr");
+export const getAutoUpdatePlugin = callable<[], { enabled: boolean }>("get_auto_update_plugin");
+export const setAutoUpdatePlugin = callable<[enabled: boolean], Result>("set_auto_update_plugin");
